@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ספרו את הסיפור שלכם</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#15174f; --indigo:#2b2a8c; --violet:#6a3fc4; --lilac:#b58cf2;
+  --pink:#ff8fc7; --gold:#ffd25e; --cream:#fff9ea; --mint:#7fe3c8; --sky:#78c6ff;
+  --ink:#2a2358; --ink-soft:#5a4f8f;
+  --radius:24px;
+  --shadow:0 18px 50px rgba(10,8,60,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; min-height:100vh; color:#fff;
+  font-family:'Heebo','Segoe UI',Arial,sans-serif; font-size:18px; line-height:1.7;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(255,143,199,.35), transparent 60%),
+    radial-gradient(900px 600px at 0% 20%, rgba(120,198,255,.22), transparent 60%),
+    linear-gradient(180deg,#171a58 0%,#33268f 45%,#6a3fc4 100%);
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+h1,h2,h3{font-family:'Secular One','Heebo',sans-serif;font-weight:400;line-height:1.25;margin:0}
+button{font-family:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+
+#sparkles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.stars i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.0;animation:tw 4s infinite ease-in-out}
+@keyframes tw{0%,100%{opacity:.05;transform:scale(.6)}50%{opacity:.95;transform:scale(1.4)}}
+
+/* ---------- header ---------- */
+header.top{
+  position:sticky;top:0;z-index:40;
+  background:rgba(21,23,79,.82);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,210,94,.25);
+}
+.top-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Secular One',sans-serif;font-size:1.35rem;color:var(--gold);text-decoration:none;white-space:nowrap}
+.brand svg{width:30px;height:30px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
+nav.tabs a{
+  display:flex;align-items:center;gap:8px;text-decoration:none;
+  padding:8px 18px;border-radius:999px;font-weight:700;font-size:1rem;color:#e9e2ff;
+  border:1.5px solid transparent;transition:.2s;
+}
+nav.tabs a .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);font-size:.85rem}
+nav.tabs a:hover{background:rgba(255,255,255,.1)}
+nav.tabs a[aria-current="page"]{background:linear-gradient(135deg,var(--gold),#ffb347);color:var(--night);box-shadow:0 4px 18px rgba(255,210,94,.45)}
+nav.tabs a[aria-current="page"] .n{background:rgba(21,23,79,.18)}
+
+main{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:28px 20px 80px}
+section.page{display:none;animation:pageIn .5s ease both}
+section.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---------- shared ---------- */
+.card{background:var(--cream);color:var(--ink);border-radius:var(--radius);padding:28px 30px;box-shadow:var(--shadow);position:relative}
+.card h2,.card h3{color:var(--indigo)}
+.sec-title{display:flex;align-items:center;gap:12px;margin:46px 0 18px;font-size:clamp(1.6rem,3.4vw,2.3rem);color:var(--gold);text-shadow:0 2px 14px rgba(255,210,94,.35)}
+.sec-title .spark{font-size:1.4rem}
+.page-head{text-align:center;margin:10px 0 8px}
+.page-head h1{font-size:clamp(2rem,5vw,3.2rem);color:var(--gold);text-shadow:0 3px 24px rgba(255,210,94,.45)}
+.page-head p{max-width:720px;margin:10px auto 0;color:#e6ddff;font-size:1.1rem}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;cursor:pointer;border:0;text-decoration:none;
+  padding:14px 28px;border-radius:999px;font-weight:700;font-size:1.05rem;
+  background:linear-gradient(135deg,var(--gold),#ffb347);color:var(--night);
+  box-shadow:0 8px 26px rgba(255,210,94,.4);transition:transform .15s, box-shadow .15s;
+}
+.btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 12px 32px rgba(255,210,94,.6)}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1.5px solid rgba(255,255,255,.4)}
+.btn.ghost:hover{background:rgba(255,255,255,.22)}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.card .btn.ghost{background:#efe7ff;color:var(--ink);border-color:var(--lilac)}
+.card .btn.ghost:hover{background:#e2d4ff}
+.btn.small{padding:9px 18px;font-size:.95rem}
+.btn.violet{background:linear-gradient(135deg,var(--violet),#8c5cf0);color:#fff;box-shadow:0 8px 22px rgba(106,63,196,.45)}
+.btn[disabled]{opacity:.4;cursor:default;transform:none}
+
+/* ---------- home ---------- */
+.hero{position:relative;margin-top:6px}
+.hero-frame{
+  position:relative;border-radius:30px;overflow:hidden;
+  border:4px solid rgba(255,210,94,.75);
+  box-shadow:0 0 0 8px rgba(255,255,255,.08),0 0 60px rgba(255,210,94,.35),var(--shadow);
+  background:#2b2a8c;
+}
+.hero-frame img{display:block;width:100%;height:auto}
+.hero-cta{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:28px 0 8px}
+.intro{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
+.step-card{
+  background:rgba(255,255,255,.1);border:1.5px solid rgba(255,210,94,.35);border-radius:var(--radius);
+  padding:26px 24px;text-decoration:none;color:#fff;transition:.25s;display:block;position:relative;overflow:hidden;
+}
+.step-card:hover{transform:translateY(-6px);background:rgba(255,255,255,.17);box-shadow:0 14px 36px rgba(255,210,94,.25)}
+.step-card .ic{font-size:2.4rem;display:block;margin-bottom:6px}
+.step-card h3{color:var(--gold);font-size:1.5rem;margin-bottom:6px}
+.step-card p{margin:0;color:#ece6ff;font-size:1rem}
+.step-card .go{display:inline-block;margin-top:12px;color:var(--gold);font-weight:700}
+.wand-box{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:30px;color:#e6ddff;font-size:1rem}
+.wand-box button{cursor:pointer}
+
+/* ---------- example: prompt ---------- */
+.prompt-wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:start}
+.prompt-box{
+  background:#fff;border:2px dashed var(--lilac);border-radius:20px;padding:22px 24px;
+  font-size:1.12rem;line-height:2;color:var(--ink);position:relative;
+}
+.prompt-box .tag{
+  position:absolute;top:-14px;right:20px;background:var(--violet);color:#fff;font-size:.82rem;font-weight:700;
+  padding:3px 14px;border-radius:999px;
+}
+.prompt-box mark{background:transparent;color:inherit;border-radius:8px;padding:2px 3px;transition:background .25s, box-shadow .25s}
+.prompt-box mark.on{box-shadow:0 0 0 2px currentColor}
+.prompt-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;align-items:center}
+.copied{color:#1b8a5a;font-weight:700;opacity:0;transition:.3s}
+.copied.show{opacity:1}
+.chips{display:flex;flex-direction:column;gap:9px}
+.chip{
+  text-align:right;cursor:pointer;border:2px solid transparent;border-radius:16px;padding:10px 14px;
+  font-size:1rem;font-weight:700;color:var(--ink);background:#f1ebff;transition:.2s;display:flex;align-items:center;gap:10px
+}
+.chip .dot{width:14px;height:14px;border-radius:50%;flex:none}
+.chip:hover{transform:translateX(-3px)}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:#fff}
+.chip-expl{
+  margin-top:12px;background:#fff6d6;border-radius:16px;padding:14px 16px;color:var(--ink);font-size:1rem;min-height:84px
+}
+.c1{--c:#ffd9ec;--d:#e0489a}.c2{--c:#d6efff;--d:#1d7bc0}.c3{--c:#e5ffd9;--d:#3a9a2c}
+.c4{--c:#fff0c7;--d:#c98400}.c5{--c:#eadcff;--d:#6a3fc4}.c6{--c:#cffaf0;--d:#12907a}
+mark.c1,mark.c2,mark.c3,mark.c4,mark.c5,mark.c6{background:var(--c);color:var(--ink)}
+mark.on{background:var(--c)}
+.dot.c1,.dot.c2,.dot.c3,.dot.c4,.dot.c5,.dot.c6{background:var(--d)}
+.prompt-box mark{background:transparent}
+.prompt-box.reveal mark{background:var(--c)}
+.prompt-box mark.on{background:var(--c);box-shadow:0 0 0 2px var(--d)}
+
+/* ---------- storybook ---------- */
+.book{
+  background:linear-gradient(135deg,#fff9ea,#f6ecff);color:var(--ink);border-radius:30px;padding:18px;
+  box-shadow:0 0 0 6px rgba(255,210,94,.7),var(--shadow);position:relative;
+}
+.spread{display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:540px;border-radius:20px;overflow:hidden;background:#fffdf5;box-shadow:inset 0 0 0 1px rgba(106,63,196,.15)}
+.pg-img{position:relative;background:linear-gradient(160deg,#cfc2ff,#ffd9ec);display:grid;place-items:center;overflow:hidden}
+.pg-img img{width:100%;height:100%;object-fit:cover;display:block;max-height:640px}
+.pg-img.none{background:radial-gradient(circle at 50% 40%,#fff5c9,#d9c9ff 55%,#a98af0)}
+.pg-img.none svg{width:55%;max-width:240px;filter:drop-shadow(0 6px 20px rgba(255,210,94,.7));animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) rotate(4deg)}}
+.pg-txt{padding:36px 38px;display:flex;flex-direction:column;justify-content:center;position:relative;background:
+  linear-gradient(90deg,rgba(106,63,196,.12),transparent 14%),#fffdf5}
+.pg-txt p{font-size:clamp(1.2rem,2.2vw,1.55rem);line-height:2;margin:0;font-family:'Heebo',sans-serif;font-weight:500;color:#2a2358;text-wrap:pretty}
+.pg-num{position:absolute;bottom:14px;inset-inline-start:0;inset-inline-end:0;text-align:center;color:var(--ink-soft);font-size:.9rem}
+.pg-cover{text-align:center;align-items:center}
+.pg-cover h3{font-size:clamp(1.8rem,3.4vw,2.6rem);color:var(--indigo);margin-bottom:8px}
+.pg-cover .by{color:var(--ink-soft);font-size:1.1rem}
+.pg-cover .hint{margin-top:22px;color:var(--violet);font-weight:700}
+.pg-end{margin-top:18px;text-align:center;font-family:'Secular One',sans-serif;color:var(--violet);font-size:1.5rem}
+.book-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+.nbtn{
+  display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:0;border-radius:999px;padding:11px 22px;
+  background:linear-gradient(135deg,var(--violet),#8c5cf0);color:#fff;font-weight:700;font-size:1rem;
+  box-shadow:0 6px 18px rgba(106,63,196,.4);transition:.15s;
+}
+.nbtn:hover:not([disabled]){transform:scale(1.05)}
+.nbtn[disabled]{opacity:.35;cursor:default;box-shadow:none}
+.nbtn svg{width:18px;height:18px}
+.dots{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;flex:1}
+.dots button{width:14px;height:14px;border-radius:50%;border:0;padding:0;background:#cdbff0;cursor:pointer;transition:.2s}
+.dots button[aria-current="true"]{background:var(--violet);transform:scale(1.35)}
+.turn{animation:turn .45s ease both}
+@keyframes turn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+
+/* ---------- task ---------- */
+.task-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:22px}
+.task-hero{background:linear-gradient(135deg,#fff9ea,#ffeefa);}
+.task-hero h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:8px}
+.task-hero .lead{font-size:1.2rem;margin:0 0 14px}
+.badge{display:inline-block;background:var(--violet);color:#fff;padding:4px 16px;border-radius:999px;font-size:.9rem;font-weight:700;margin-bottom:12px}
+.todo{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:9px}
+.todo li label{
+  display:flex;align-items:flex-start;gap:12px;cursor:pointer;padding:11px 14px;border-radius:16px;background:#fff;
+  border:2px solid #eadfff;transition:.2s;color:var(--ink);
+}
+.todo li label:hover{border-color:var(--lilac)}
+.todo input{position:absolute;opacity:0;pointer-events:none}
+.todo .box{flex:none;width:28px;height:28px;border-radius:9px;border:2.5px solid var(--lilac);display:grid;place-items:center;background:#fff;transition:.2s;margin-top:2px}
+.todo .box svg{width:18px;height:18px;opacity:0;transform:scale(.4);transition:.25s}
+.todo input:checked + .box{background:linear-gradient(135deg,var(--gold),#ffb347);border-color:#e8a21f}
+.todo input:checked + .box svg{opacity:1;transform:none}
+.todo input:checked ~ .tx{text-decoration:line-through;text-decoration-color:rgba(90,79,143,.5);color:var(--ink-soft)}
+.todo input:focus-visible + .box{outline:3px solid var(--gold);outline-offset:2px}
+.progress{height:14px;border-radius:999px;background:#e8defc;overflow:hidden;margin-top:16px}
+.progress i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--pink),var(--gold));transition:width .5s}
+.pmsg{margin:8px 0 0;font-weight:700;color:var(--violet);min-height:1.6em}
+
+.dice-card{background:linear-gradient(160deg,#3a2a95,#5a35b8);border:2px solid rgba(255,210,94,.5);color:#fff;box-shadow:var(--shadow)}
+.dice-card h3{color:var(--gold);font-size:1.5rem}
+.dice-card p{color:#e6ddff;margin:6px 0 14px;font-size:1rem}
+.dice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.die{background:rgba(255,255,255,.12);border-radius:16px;padding:10px 12px;min-height:84px}
+.die small{display:block;color:var(--gold);font-weight:700;font-size:.85rem}
+.die span{display:block;font-weight:500;font-size:1.02rem;line-height:1.4}
+.die.roll span{animation:roll .35s ease}
+@keyframes roll{from{opacity:0;transform:translateY(-10px) rotate(-3deg)}to{opacity:1;transform:none}}
+
+/* ---------- slides ---------- */
+.viewer{background:#1c1a66;border-radius:30px;padding:16px;box-shadow:0 0 0 6px rgba(255,210,94,.7),var(--shadow);position:relative}
+.viewer.big{position:fixed;inset:0;z-index:90;border-radius:0;padding:18px;display:flex;flex-direction:column;background:#10123f;box-shadow:none;overflow:auto}
+.stage{position:relative;border-radius:18px;overflow:hidden;background:#e9e8d4;aspect-ratio:16/9;width:100%}
+.viewer.big .stage{flex:1;min-height:0;aspect-ratio:auto}
+.stage img{width:100%;height:100%;object-fit:contain;display:block;background:#e9e8d4}
+.stage img.swap{animation:fadeS .4s ease both}
+@keyframes fadeS{from{opacity:0;transform:scale(1.02)}to{opacity:1;transform:none}}
+.stage .arrow{
+  position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(21,23,79,.78);color:#fff;display:grid;place-items:center;transition:.2s;
+}
+.stage .arrow:hover:not([disabled]){background:var(--violet);transform:translateY(-50%) scale(1.1)}
+.stage .arrow[disabled]{opacity:.3;cursor:default}
+.stage .arrow svg{width:24px;height:24px}
+.stage .prev{right:12px}.stage .next{left:12px}
+.v-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;flex-wrap:wrap}
+.v-cap{color:#fff;font-weight:500;flex:1;min-width:240px;font-size:1.05rem}
+.v-cap b{color:var(--gold)}
+.v-count{color:var(--gold);font-weight:700;white-space:nowrap}
+.thumbs{display:flex;gap:10px;overflow-x:auto;margin-top:12px;padding:6px 2px 8px;scroll-snap-type:x proximity}
+.thumbs button{
+  flex:none;width:130px;aspect-ratio:16/9;border-radius:10px;border:3px solid transparent;padding:0;cursor:pointer;overflow:hidden;
+  opacity:.65;transition:.2s;scroll-snap-align:center;background:#000
+}
+.thumbs button img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button:hover{opacity:1}
+.thumbs button[aria-current="true"]{border-color:var(--gold);opacity:1;transform:translateY(-2px)}
+.viewer.big .thumbs{display:none}
+
+.recap{margin-top:20px}
+.recap ol{margin:10px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 22px;counter-reset:s}
+.recap li{display:flex;gap:12px;align-items:flex-start;color:var(--ink);cursor:pointer;padding:6px 8px;border-radius:12px}
+.recap li:hover{background:#f1e9ff}
+.recap li .no{flex:none;width:30px;height:30px;border-radius:50%;background:var(--violet);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.95rem}
+
+footer{position:relative;z-index:2;text-align:center;padding:30px 20px 50px;color:#cfc4f5;font-size:.95rem}
+footer b{color:var(--gold)}
+.foot-card{max-width:640px;margin:0 auto;padding:18px 24px;border-radius:22px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,210,94,.4)}
+footer p{margin:2px 0}
+.rights{color:var(--gold);font-family:'Secular One',sans-serif;font-size:1.25rem}
+.role{color:#fff;font-weight:500}
+.tel a{color:var(--gold);font-weight:700;text-decoration:none}
+.tel a:hover{text-decoration:underline}
+
+@media (max-width:900px){
+  .intro{grid-template-columns:1fr}
+  .prompt-wrap,.task-grid{grid-template-columns:1fr}
+  .spread{grid-template-columns:1fr;min-height:0}
+  .pg-img img{max-height:420px}
+  .pg-txt{padding:26px 24px 44px}
+  .recap ol{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  body{font-size:17px}
+  .top-in{justify-content:center}
+  nav.tabs a{padding:7px 13px;font-size:.92rem}
+  nav.tabs a .n{display:none}
+  .card{padding:22px 18px}
+  .stage .arrow{width:42px;height:42px}
+  .thumbs button{width:96px}
+  .dots{order:3;flex-basis:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<canvas id="sparkles" aria-hidden="true"></canvas>
+<div class="stars" id="stars" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#home" aria-label="ספרו את הסיפור שלכם – דף הבית">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l7.5 17.5L58 24l-14 12.5L48 56 32 46 16 56l4-19.5L6 24l18.5-2.5z" fill="#ffd25e"/></svg>
+      ספרו את הסיפור שלכם
+    </a>
+    <nav class="tabs" aria-label="ניווט ראשי">
+      <a href="#home" data-page="home"><span class="n">1</span>דף הבית</a>
+      <a href="#example" data-page="example"><span class="n">2</span>דוגמה: פרומפט וסיפור</a>
+      <a href="#task" data-page="task"><span class="n">3</span>המטלה</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================== HOME ===================== -->
+<section class="page" id="page-home" aria-labelledby="h-home">
+  <h1 id="h-home" class="sr">ספרו את הסיפור שלכם – דף הבית</h1>
+  <div class="hero">
+    <div class="hero-frame">
+      <img src="img/hero.jpg" alt="ספרו את הסיפור שלכם – ילד וילדה מביטים בהתפעלות בספר קסום פתוח שממנו יוצאים טירה, דרקון, חד-קרן, שועל, ספינה ופיות" width="1672" height="941">
+    </div>
+  </div>
+
+  <div class="hero-cta">
+    <a class="btn" href="#example">✨ בואו נראה דוגמה</a>
+    <a class="btn ghost" href="#task">🪄 ישר למטלה</a>
+  </div>
+
+  <div class="intro">
+    <a class="step-card" href="#example">
+      <span class="ic">📜</span>
+      <h3>1. מקבלים השראה</h3>
+      <p>מכירים פרומפט מוצלח ואת הסיפור המאויר שנולד ממנו, ומפרקים יחד את הסוד.</p>
+      <span class="go">לדוגמה ←</span>
+    </a>
+    <a class="step-card" href="#task">
+      <span class="ic">🧚</span>
+      <h3>2. מבינים את המטלה</h3>
+      <p>מה בדיוק מבקשים מכם, רשימת משימות אינטראקטיבית ומחולל רעיונות קסום.</p>
+      <span class="go">למטלה ←</span>
+    </a>
+    <a class="step-card" href="#slides">
+      <span class="ic">🎬</span>
+      <h3>3. יוצרים ב-Gemini</h3>
+      <p>מצגת מודרכת שמראה שלב אחר שלב איך יוצרים ספר סיפור באמצעות StoryBook.</p>
+      <span class="go">למצגת ←</span>
+    </a>
+  </div>
+
+  <div class="wand-box">
+    <span>רוצים קצת קסם? לחצו על הכפתור ואבקת הקסמים תנחת על המסך.</span>
+    <button class="btn small violet" id="magicBtn" type="button">🪄 פזרו אבקת קסמים</button>
+  </div>
+</section>
+
+<!-- ===================== EXAMPLE ===================== -->
+<section class="page" id="page-example" aria-labelledby="h-example">
+  <div class="page-head">
+    <h1 id="h-example">דוגמה: פרומפט וסיפור</h1>
+    <p>פרומפט טוב הוא כמו מתכון: ככל שהוא מדויק יותר, הסיפור שיוצא ממנו מתאים יותר לדמיון שלכם.</p>
+  </div>
+
+  <h2 class="sec-title"><span class="spark">✍️</span> שלב א׳: הפרומפט</h2>
+  <div class="card">
+    <div class="prompt-wrap">
+      <div>
+        <div class="prompt-box" id="promptBox" tabindex="0" aria-label="דוגמה לפרומפט">
+          <span class="tag">פרומפט לדוגמה</span>
+          <p style="margin:0">
+            כתוב סיפור מאויר לילדים בני 5–8
+            <mark class="c5" data-part="c5">בעברית, בשפה פשוטה, חמה ומרגיעה, באורך של כ-10 עמודים, עם איורים בסגנון ספרי ילדים צבעוני ורך</mark>.
+            <mark class="c1" data-part="c1">גיבורת הסיפור היא הנסיכה לוטם, ילדה בת 7 עם עור זית ושיער חום ארוך, אדיבה ואכפתית</mark>,
+            <mark class="c2" data-part="c2">שחיה בממלכה קסומה בשם "האי הנעלם", הנסתרת בתוך ענני צמר גפן, ובה פיות, חדי-קרן ותושבים אדיבים</mark>.
+            <mark class="c3" data-part="c3">בערב חג חדי-הקרן לוטם וחברתה הפיה ניה מכינות את החגיגה הגדולה, ואז לוטם מבחינה בחד-קרן צעיר ובישן בשם זוהר, שמפחד מהמוזיקה הרועשת ומהקהל</mark>.
+            <mark class="c4" data-part="c4">הסיפור צריך להעביר מסר על התחשבות באחר ועל כך שלא כולנו חוגגים באותה דרך</mark>.
+            <mark class="c6" data-part="c6">בסוף יימצא פתרון שמשמח את כולם, והסיפור יסתיים באווירה של גאווה ושל אושר</mark>.
+          </p>
+        </div>
+        <div class="prompt-actions">
+          <button class="btn small" id="copyPrompt" type="button">📋 העתיקו את הפרומפט</button>
+          <button class="btn small ghost" id="revealAll" type="button" aria-pressed="false">🎨 צבעו את כל החלקים</button>
+          <span class="copied" id="copiedMsg" role="status" aria-live="polite">הועתק!</span>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom:10px">ממה בנוי פרומפט טוב?</h3>
+        <div class="chips" id="chips">
+          <button class="chip" type="button" data-part="c5" aria-pressed="false"><span class="dot c5"></span>קהל, שפה וסגנון</button>
+          <button class="chip" type="button" data-part="c1" aria-pressed="false"><span class="dot c1"></span>הדמות הראשית</button>
+          <button class="chip" type="button" data-part="c2" aria-pressed="false"><span class="dot c2"></span>העולם והמקום</button>
+          <button class="chip" type="button" data-part="c3" aria-pressed="false"><span class="dot c3"></span>העלילה והאתגר</button>
+          <button class="chip" type="button" data-part="c4" aria-pressed="false"><span class="dot c4"></span>המסר</button>
+          <button class="chip" type="button" data-part="c6" aria-pressed="false"><span class="dot c6"></span>הסוף</button>
+        </div>
+        <div class="chip-expl" id="chipExpl" aria-live="polite">לחצו על אחד החלקים כדי לראות איפה הוא מופיע בפרומפט ולמה הוא חשוב.</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="sec-title"><span class="spark">📖</span> שלב ב׳: הסיפור שנוצר</h2>
+  <p style="margin:-6px 0 18px;color:#e6ddff">דפדפו בספר: לחצו על החצים, על הנקודות, או השתמשו בחיצי המקלדת.</p>
+
+  <div class="book" id="book" aria-roledescription="ספר סיפור" aria-label="הנסיכה לוטם וסוד חג חדי-הקרן">
+    <div class="spread" id="spread" aria-live="polite"></div>
+    <div class="book-nav">
+      <button class="nbtn" id="bPrev" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        הקודם
+      </button>
+      <div class="dots" id="dots" role="group" aria-label="בחירת עמוד"></div>
+      <button class="nbtn" id="bNext" type="button">
+        הבא
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="hero-cta" style="margin-top:34px">
+    <a class="btn" href="#task">🪄 עכשיו תורכם: למטלה</a>
+  </div>
+</section>
+
+<!-- ===================== TASK ===================== -->
+<section class="page" id="page-task" aria-labelledby="h-task">
+  <div class="page-head">
+    <h1 id="h-task">המטלה: יוצרים סיפור משלכם</h1>
+  </div>
+
+  <div class="task-grid" style="margin-top:20px">
+    <div class="card task-hero">
+      <span class="badge">מטלה אסינכרונית</span>
+      <h2>מטלה: יצירת סיפור באמצעות Gemini</h2>
+      <p class="lead">בכלי הבינה המלאכותית Gemini צרו סיפור מאויר משלכם, בעזרת הכלי StoryBook.</p>
+      <p style="margin:0 0 6px;color:var(--ink)">
+        המצגת שמתחת מראה צעד אחר צעד איך עושים זאת. תוכלו להיעזר גם בדוגמה מהעמוד הקודם.
+        חשבו על דמות, על מקום, על אתגר ועל מסר, ושלבו אותם בפרומפט אחד ברור.
+      </p>
+      <h3 style="margin-top:18px;font-size:1.25rem">רשימת המשימות שלי</h3>
+      <ul class="todo" id="todo">
+        <li><label><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2358" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span class="tx">צפיתי בדוגמה של הפרומפט והסיפור</span></label></li>
+        <li><label><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2358" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span class="tx">חשבתי על רעיון: דמות, מקום, אתגר ומסר</span></label></li>
+        <li><label><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2358" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span class="tx">נכנסתי ל-Gemini ובחרתי ב-StoryBook (Gems)</span></label></li>
+        <li><label><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2358" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span class="tx">כתבתי פרומפט וקיבלתי סיפור</span></label></li>
+        <li><label><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2358" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span class="tx">שיפרתי את הסיפור בעזרת בקשות נוספות לפי הצורך</span></label></li>
+        <li><label><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2358" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span class="tx">הורדתי את הסיפור כקובץ PDF והגשתי לפי ההנחיות של המנחה</span></label></li>
+      </ul>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><i></i></div>
+      <p class="pmsg" id="pmsg" aria-live="polite"></p>
+    </div>
+
+    <div class="card dice-card">
+      <h3>🎲 מחולל הרעיונות הקסום</h3>
+      <p>תקועים ברעיון? הטילו את הקוביות וקבלו שילוב מפתיע שאפשר לבנות ממנו סיפור.</p>
+      <div class="dice-grid" id="dice">
+        <div class="die"><small>דמות</small><span>?</span></div>
+        <div class="die"><small>מקום</small><span>?</span></div>
+        <div class="die"><small>אתגר</small><span>?</span></div>
+        <div class="die"><small>מסר</small><span>?</span></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn small" id="rollBtn" type="button">🎲 הטילו קוביות</button>
+        <button class="btn small ghost" id="copyIdea" type="button" disabled>📋 העתיקו כרעיון לפרומפט</button>
+      </div>
+      <p id="ideaMsg" role="status" aria-live="polite" style="margin:10px 0 0;color:var(--gold);min-height:1.5em;font-size:.95rem"></p>
+    </div>
+  </div>
+
+  <h2 class="sec-title" id="slides"><span class="spark">🎬</span> איך יוצרים את הסיפור ב-Gemini?</h2>
+
+  <div class="viewer" id="viewer" aria-roledescription="מצגת" aria-label="מצגת: יוצרים סיפור בעזרת בינה מלאכותית">
+    <div class="stage">
+      <img id="slideImg" src="img/s-1.jpg" alt="" width="1000" height="562">
+      <button class="arrow prev" id="sPrev" type="button" aria-label="שקופית קודמת">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <button class="arrow next" id="sNext" type="button" aria-label="שקופית הבאה">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+    </div>
+    <div class="v-bar">
+      <div class="v-cap" id="slideCap" aria-live="polite"></div>
+      <span class="v-count" id="slideCount"></span>
+      <button class="btn small ghost" id="zoomBtn" type="button" aria-pressed="false">⤢ הגדלה</button>
+    </div>
+    <div class="thumbs" id="thumbs" role="group" aria-label="תצוגה מקדימה של שקופיות"></div>
+  </div>
+
+  <div class="card recap">
+    <h3>בקצרה: שבעת השלבים</h3>
+    <ol id="recap"></ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot-card">
+    <p class="rights">© כל הזכויות שמורות לאריאל קלפנר</p>
+    <p class="role">מומחה לשילוב בינה מלאכותית בתהליכי הוראה, למידה והערכה</p>
+    <p class="tel">📱 נייד: <a href="tel:0509540538" dir="ltr">050-9540538</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ============ background twinkles ============ */
+(function(){
+  var box=document.getElementById('stars'); if(reduce) return;
+  for(var i=0;i<46;i++){
+    var s=document.createElement('i');
+    s.style.left=(Math.random()*100)+'%'; s.style.top=(Math.random()*100)+'%';
+    var z=2+Math.random()*4; s.style.width=s.style.height=z+'px';
+    s.style.animationDelay=(Math.random()*5)+'s'; s.style.animationDuration=(3+Math.random()*4)+'s';
+    box.appendChild(s);
+  }
+})();
+
+/* ============ fairy dust ============ */
+var cv=document.getElementById('sparkles'), cx=cv.getContext('2d'), parts=[], running=false, W=0,H=0, dpr=1;
+function resize(){ dpr=Math.min(window.devicePixelRatio||1,2); W=innerWidth; H=innerHeight; cv.width=W*dpr; cv.height=H*dpr; cx.setTransform(dpr,0,0,dpr,0,0); }
+resize(); addEventListener('resize',resize);
+var COLORS=['#ffd25e','#ff8fc7','#b58cf2','#78c6ff','#ffffff','#7fe3c8'];
+function star(x,y,r,rot){
+  cx.beginPath();
+  for(var i=0;i<8;i++){ var a=rot+i*Math.PI/4, rr=i%2?r*.38:r; cx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr); }
+  cx.closePath(); cx.fill();
+}
+function spawn(x,y,n,burst){
+  if(reduce) return;
+  for(var i=0;i<n;i++){
+    var a=Math.random()*Math.PI*2, sp=burst?(1.5+Math.random()*4.5):(Math.random()*1.2);
+    parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-(burst?1:0),g:.06+Math.random()*.05,
+      life:1,decay:.012+Math.random()*.018,r:3+Math.random()*(burst?7:5),rot:Math.random()*6,
+      c:COLORS[(Math.random()*COLORS.length)|0]});
+  }
+  if(parts.length>500) parts.splice(0,parts.length-500);
+  if(!running){ running=true; requestAnimationFrame(tick); }
+}
+function tick(){
+  cx.clearRect(0,0,W,H);
+  for(var i=parts.length-1;i>=0;i--){
+    var p=parts[i]; p.x+=p.vx; p.y+=p.vy; p.vy+=p.g; p.vx*=.985; p.life-=p.decay; p.rot+=.06;
+    if(p.life<=0){ parts.splice(i,1); continue; }
+    cx.globalAlpha=Math.max(p.life,0); cx.fillStyle=p.c; cx.shadowColor=p.c; cx.shadowBlur=10;
+    star(p.x,p.y,p.r*p.life+1,p.rot);
+  }
+  cx.globalAlpha=1; cx.shadowBlur=0;
+  if(parts.length){ requestAnimationFrame(tick);} else { running=false; cx.clearRect(0,0,W,H); }
+}
+var lastT=0;
+addEventListener('pointermove',function(e){
+  var t=performance.now(); if(t-lastT<35) return; lastT=t;
+  if(e.pointerType==='touch' ) return;
+  spawn(e.clientX,e.clientY,1,false);
+},{passive:true});
+addEventListener('pointerdown',function(e){ spawn(e.clientX,e.clientY,16,true); },{passive:true});
+function shower(){
+  if(reduce) return;
+  for(var k=0;k<14;k++){ (function(k){ setTimeout(function(){ spawn(Math.random()*W, -10+Math.random()*H*.35, 12, true); },k*90); })(k); }
+}
+document.getElementById('magicBtn').addEventListener('click',shower);
+
+/* ============ router ============ */
+var pages=['home','example','task'];
+function show(){
+  var h=(location.hash||'#home').slice(1), scrollTo=null;
+  if(h==='slides'){ scrollTo='slides'; h='task'; }
+  if(pages.indexOf(h)<0) h='home';
+  pages.forEach(function(p){
+    document.getElementById('page-'+p).classList.toggle('active',p===h);
+  });
+  document.querySelectorAll('nav.tabs a').forEach(function(a){
+    if(a.dataset.page===h) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+  });
+  if(scrollTo){ var el=document.getElementById(scrollTo); if(el) setTimeout(function(){el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});},60); }
+  else window.scrollTo(0,0);
+  document.title=(h==='home'?'':({example:'דוגמה: פרומפט וסיפור',task:'המטלה'}[h]+' · '))+'ספרו את הסיפור שלכם';
+}
+addEventListener('hashchange',show); show();
+
+/* ============ clipboard helper ============ */
+function copyText(text,done){
+  function fallback(){
+    try{
+      var ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly','');
+      ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
+      var ok=document.execCommand('copy'); document.body.removeChild(ta); done(ok);
+    }catch(e){ done(false); }
+  }
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){done(true)},fallback); }
+    else fallback();
+  }catch(e){ fallback(); }
+}
+
+/* ============ example: prompt ============ */
+var EXPL={
+  c5:'<b>קהל, שפה וסגנון.</b> מגדירים למי הסיפור מיועד, באיזו שפה, באיזה אורך ואיך ייראו האיורים. כך הכלי יודע איך לכתוב ואיך לצייר.',
+  c1:'<b>הדמות הראשית.</b> שם, גיל, מראה ותכונות. תיאור ברור של הגיבור/ה עוזר לשמור על דמות עקבית לאורך כל הסיפור והאיורים.',
+  c2:'<b>העולם והמקום.</b> איפה הסיפור מתרחש ומי עוד נמצא שם. פרטים צבעוניים כמו "בתוך ענני צמר גפן" מזינים את הדמיון של Gemini.',
+  c3:'<b>העלילה והאתגר.</b> מה קורה ומה הבעיה שצריך לפתור. סיפור טוב צריך רגע שבו משהו משתבש או מישהו זקוק לעזרה.',
+  c4:'<b>המסר.</b> מה רוצים שהקוראים ירגישו או ילמדו. מסר שמוגדר מראש הופך את הסיפור לבעל משמעות.',
+  c6:'<b>הסוף.</b> איך הסיפור מסתיים. אפשר לבקש פתרון, אווירה או רגש מסוים לסיום.'
+};
+var box=document.getElementById('promptBox'), marks=box.querySelectorAll('mark'), chips=document.querySelectorAll('#chips .chip'), expl=document.getElementById('chipExpl');
+function pick(part){
+  marks.forEach(function(m){ m.classList.toggle('on',m.dataset.part===part); });
+  chips.forEach(function(c){ c.setAttribute('aria-pressed',c.dataset.part===part?'true':'false'); });
+  expl.innerHTML=EXPL[part];
+}
+chips.forEach(function(c){ c.addEventListener('click',function(){ pick(c.dataset.part); spawn(c.getBoundingClientRect().left+20,c.getBoundingClientRect().top+20,8,true); }); });
+marks.forEach(function(m){ m.addEventListener('click',function(){ pick(m.dataset.part); }); });
+var ra=document.getElementById('revealAll');
+ra.addEventListener('click',function(){
+  var on=ra.getAttribute('aria-pressed')!=='true';
+  ra.setAttribute('aria-pressed',on); box.classList.toggle('reveal',on);
+  ra.textContent=on?'🎨 הסירו צבעים':'🎨 צבעו את כל החלקים';
+});
+var cmsg=document.getElementById('copiedMsg');
+document.getElementById('copyPrompt').addEventListener('click',function(){
+  var txt=box.querySelector('p').textContent.replace(/\s+/g,' ').replace(/\s+([.,])/g,'$1').trim();
+  copyText(txt,function(ok){
+    cmsg.textContent=ok?'הועתק!':'לא הצלחנו להעתיק, סמנו את הטקסט ידנית';
+    cmsg.classList.add('show'); setTimeout(function(){cmsg.classList.remove('show')},2200);
+  });
+});
+
+/* ============ example: storybook ============ */
+var STAR_SVG='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l7.5 17.5L58 24l-14 12.5L48 56 32 46 16 56l4-19.5L6 24l18.5-2.5z" fill="#ffd25e" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="12" r="3" fill="#fff"/><circle cx="12" cy="48" r="2.5" fill="#fff"/></svg>';
+var PAGES=[
+ {cover:true,img:'img/story-01.jpg',alt:'עטיפת הספר: הנסיכה לוטם עומדת ליד חד-קרן לבן, ופיה קטנה מרחפת לידן'},
+ {img:'img/story-02.jpg',alt:'הנסיכה לוטם בשמלה סגולה עומדת במרפסת מעל העננים, ומאחוריה טירה צפה',
+  t:'בממלכה קסומה בשם האי הנעלם, הנסתרת מעיני העולם בתוך ענני צמר גפן רכים, חיו באושר פיות, חדי-קרן ותושבים אדיבים. בראש הממלכה עמדה הנסיכה לוטם, שאהבה את עמה ואת ממלכתה יותר מכל.'},
+ {t:'היום היה יום מיוחד במינו – ערב חגם של חדי-הקרן! הנסיכה לוטם וידידתה הפיה ניה קמו מוקדם בבוקר כדי להכין שרשראות פרחים ססגוניות ותלתנים מתוקים עבור החגיגה הגדולה.'},
+ {img:'img/story-04.jpg',alt:'הפיה ניה תולה פנס אור קטן על עץ ערבה בגן',
+  t:'כל נתיני האי נרתמו בהתרגשות להכנות. הפיות תלו נורות אור זעירות, והתושבים הכינו ספסלים נוחים. כולם חלקו את ציודם ומאכליהם באהבה וברוחב לב, כי נתינה ועזרה הדדית היו הלב הפועם של הממלכה.'},
+ {img:'img/story-05.jpg',alt:'זוהר, חד-קרן צעיר, יושב לבדו ליד הנחל הכסוף',
+  t:'אך בזמן שכולם עמלו בשירה ובשמחה, לוטם שמה לב שמשהו אינו כשורה. ליד פלג המים הכסוף ישב זוהר, חד-קרן צעיר ובישן. הוא התכופף מעט ונראה מוצף ומודאג מההמולה והרעש שמסביב.'},
+ {img:'img/story-06.jpg',alt:'לוטם יושבת ליד זוהר על גדת הנחל ומדברת איתו בעדינות',
+  t:'הנסיכה לוטם לא התעלמה ממצבו. היא האמינה כי דאגה לכלל מתחילה בדאגה לכל פרט ופרט. היא התקרבה באטיות אל זוהר, התיישבה לצידו על גדת הנחל ושאלה ברוך: "זוהר היקר, תרצה לספר לי מה אתה מרגיש?"'},
+ {img:'img/story-07.jpg',alt:'לוטם מושיטה יד אל זוהר ליד הנחל',
+  t:'זוהר לחש כי החג מרגש אותו מאוד, אך המוזיקה הרועשת והקהל הרב קצת מפחידים אותו. לוטם חייכה בהבנה עמוקה. "כבוד לזולת פירושו להבין שלא כולנו חוגגים באותה הדרך," אמרה ברוך.'},
+ {t:'לוטם ניגשה מיד אל הפיה ניה. יחד הן החליטו ליצור פינה שקטה ונעימה בתוך חורשת שושנים זוהרות – רחוקה מעט מהרעש, אך קרובה מספיק כדי שכולם ירגישו חלק בלתי נפרד מהחג.'},
+ {img:'img/story-09.jpg',alt:'לוטם מלטפת את זוהר השוכב בנחת בחורשת השושנים',
+  t:'כשהפינה הייתה מוכנה, לוטם הובילה את זוהר לשם. עיניו נפקחו בפליאה ובשמחה. היה שם שקט, ריח נפלא של יסמין, ומקום רך לנוח בו. זוהר הרגיש שרואים אותו, שמכבדים את צרכיו ואכפת ממנו באמת.'},
+ {img:'img/story-10.jpg',alt:'לוטם עומדת תחת שמי לילה זרועי כוכבים, ידה על ליבה וחיוך על פניה',last:true,
+  t:'הנסיכה לוטם התבוננה בסובבים אותה בלב מלא גאווה ואושר. היא ידעה שהקסם האמיתי של האי הנעלם אינו בכישופים, אלא באכפתיות, באהבה, ובדאגה הטהורה לכל אחד ואחת.'}
+];
+var cur=0, spread=document.getElementById('spread'), dotsBox=document.getElementById('dots'), bPrev=document.getElementById('bPrev'), bNext=document.getElementById('bNext');
+PAGES.forEach(function(p,i){
+  var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label',i===0?'עטיפה':'עמוד '+i);
+  b.addEventListener('click',function(){go(i)}); dotsBox.appendChild(b);
+});
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function renderBook(anim){
+  var p=PAGES[cur], img;
+  if(p.img) img='<div class="pg-img"><img src="'+p.img+'" alt="'+esc(p.alt)+'"></div>';
+  else img='<div class="pg-img none">'+STAR_SVG+'</div>';
+  var txt;
+  if(p.cover){
+    txt='<div class="pg-txt pg-cover"><h3>הנסיכה לוטם וסוד חג חדי-הקרן</h3><div class="by">מאת אריאל קלפנר</div><div class="hint">✨ דפדפו כדי להתחיל לקרוא ✨</div></div>';
+  } else {
+    txt='<div class="pg-txt"><p>'+esc(p.t)+'</p>'+(p.last?'<div class="pg-end">סוף ✨</div>':'')+'<div class="pg-num">עמוד '+cur+' מתוך '+(PAGES.length-1)+'</div></div>';
+  }
+  spread.innerHTML=img+txt;
+  if(anim) spread.classList.remove('turn'), void spread.offsetWidth, spread.classList.add('turn');
+  Array.prototype.forEach.call(dotsBox.children,function(d,i){ d.setAttribute('aria-current',i===cur?'true':'false'); });
+  bPrev.disabled=cur===0; bNext.disabled=cur===PAGES.length-1;
+}
+function go(i){ cur=Math.max(0,Math.min(PAGES.length-1,i)); renderBook(true); }
+bPrev.addEventListener('click',function(){go(cur-1)});
+bNext.addEventListener('click',function(){go(cur+1); });
+renderBook(false);
+
+/* ============ task: checklist ============ */
+var boxes=document.querySelectorAll('#todo input'), prog=document.getElementById('progress'), pbar=prog.firstElementChild, pmsg=document.getElementById('pmsg');
+var KEY='story-site-todo';
+try{ var saved=JSON.parse(localStorage.getItem(KEY)||'[]'); boxes.forEach(function(b,i){ b.checked=!!saved[i]; }); }catch(e){}
+var wasDone=false;
+function upd(user){
+  var n=0; boxes.forEach(function(b){ if(b.checked) n++; });
+  var pct=Math.round(n/boxes.length*100); pbar.style.width=pct+'%'; prog.setAttribute('aria-valuenow',pct);
+  var done=n===boxes.length;
+  pmsg.textContent = done ? '🎉 כל הכבוד! סיימתם את כל המשימות.' : (n===0?'':'התקדמתם: '+n+' מתוך '+boxes.length);
+  if(done && !wasDone && user) shower();
+  wasDone=done;
+  try{ localStorage.setItem(KEY,JSON.stringify(Array.prototype.map.call(boxes,function(b){return b.checked}))); }catch(e){}
+}
+boxes.forEach(function(b){ b.addEventListener('change',function(e){ if(b.checked){var r=b.nextElementSibling.getBoundingClientRect(); spawn(r.left+r.width/2,r.top+r.height/2,10,true);} upd(true); }); });
+upd(false);
+
+/* ============ task: dice ============ */
+var DICE=[
+ ['דרקון קטן שמפחד מאש','ילדה שמבינה את שפת הציפורים','רובוט שלומד לצחוק','שועל ערמומי וטוב לב','פיה שאיבדה את שרביט הקסמים','ילד שמוצא מפה ישנה בעליית הגג','חתולה שיודעת לטוס'],
+ ['עיר בתוך ענן','יער שזוהר בלילה','אי שצף באוויר','ספינה שטה בין הכוכבים','טירה על גבעה ירוקה','גן שבו הפרחים שרים','מגדלור בקצה העולם'],
+ ['חג גדול מתקרב וחסר משהו חשוב','מישהו חדש מרגיש בודד','צריך לפתור חידה לפני הערב','הקסם מתחיל להיעלם','חפץ יקר אבד','סערה מבלבלת את כולם'],
+ ['חברות אמיתית','התחשבות באחר','אומץ לנסות דברים חדשים','שיתוף פעולה','יושר','להיות מי שאתה']
+];
+var dieEls=document.querySelectorAll('#dice .die'), rollBtn=document.getElementById('rollBtn'), copyIdea=document.getElementById('copyIdea'), ideaMsg=document.getElementById('ideaMsg'), vals=null;
+rollBtn.addEventListener('click',function(){
+  vals=DICE.map(function(a){return a[(Math.random()*a.length)|0]});
+  dieEls.forEach(function(d,i){ var s=d.querySelector('span'); s.textContent=vals[i]; d.classList.remove('roll'); void d.offsetWidth; d.classList.add('roll'); });
+  copyIdea.disabled=false; ideaMsg.textContent='';
+  var r=rollBtn.getBoundingClientRect(); spawn(r.left+r.width/2,r.top+10,14,true);
+});
+copyIdea.addEventListener('click',function(){
+  if(!vals) return;
+  var t='כתוב סיפור מאויר לילדים. הדמות הראשית: '+vals[0]+'. המקום: '+vals[1]+'. האתגר: '+vals[2]+'. המסר של הסיפור: '+vals[3]+'.';
+  copyText(t,function(ok){ ideaMsg.textContent=ok?'הועתק! הוסיפו פרטים משלכם ושלחו ל-StoryBook.':'לא הצלחנו להעתיק, כתבו את הרעיון ידנית.'; });
+});
+
+/* ============ task: slides ============ */
+var SLIDES=[
+ {alt:'שער המצגת: יוצרים סיפור בעזרת StoryBook – מבוא לבינה מלאכותית',cap:'<b>יוצרים סיפור בעזרת StoryBook</b> – מבוא לבינה מלאכותית'},
+ {alt:'שלב 1: נכנסים ל-Gemini ומוודאים שנמצאים בשיחה חדשה',cap:'<b>שלב 1:</b> נכנסים ל-Gemini, למשל דרך בית הספר הווירטואלי, ומוודאים שאנחנו בשיחה חדשה.',step:'נכנסים ל-Gemini (למשל דרך בית הספר הווירטואלי) ומוודאים שאנחנו בשיחה חדשה.'},
+ {alt:'שלב 2: לוחצים על גלגל השיניים (הגדרות) בצד ימין למטה',cap:'<b>שלב 2:</b> לוחצים בצד ימין למטה על גלגל השיניים (הגדרות), ליד שם המשתמש.',step:'לוחצים בצד ימין למטה על גלגל השיניים (הגדרות), ליד השם שלכם.'},
+ {alt:'שלב 3: נפתחת חלונית ההגדרות',cap:'<b>שלב 3:</b> כשלוחצים על גלגל השיניים נפתחת חלונית.',step:'נפתחת חלונית ההגדרות.'},
+ {alt:'שלב 4: בחלונית לוחצים על היהלום Gems',cap:'<b>שלב 4:</b> בחלונית לוחצים על היהלום <b>Gems</b>.',step:'בחלונית לוחצים על היהלום Gems.'},
+ {alt:'שלב 5: בוחרים באפשרות StoryBook',cap:'<b>שלב 5:</b> במסך שנפתח בוחרים ב-<b>StoryBook</b>. אם הוא לא מופיע, לוחצים בצד שמאל למעלה על "יותר תוכן" ומוצאים אותו.',step:'בוחרים ב-StoryBook. אם הוא לא מופיע, לוחצים למעלה בצד שמאל על "יותר תוכן".'},
+ {alt:'שלב 6: כותבים את הפרומפט לסיפור בשורת ההקלדה',cap:'<b>שלב 6:</b> עכשיו נשאר רק לכתוב את הפרומפט לסיפור.',step:'כותבים את הפרומפט לסיפור בשורת ההקלדה.'},
+ {alt:'שלב 7: לוחצים על חץ ההורדה והסיפור נשמר כקובץ PDF',cap:'<b>שלב 7:</b> אחרי שהסיפור נוצר לוחצים על חץ ההורדה, והסיפור נשמר במחשב כקובץ PDF.',step:'אחרי שהסיפור נוצר לוחצים על חץ ההורדה. הסיפור נשמר במחשב כקובץ PDF.'},
+ {alt:'בהצלחה!',cap:'<b>בהצלחה!</b> ✨'}
+];
+var si=0, simg=document.getElementById('slideImg'), scap=document.getElementById('slideCap'), scount=document.getElementById('slideCount'), thumbs=document.getElementById('thumbs'), sPrev=document.getElementById('sPrev'), sNext=document.getElementById('sNext');
+SLIDES.forEach(function(s,i){
+  var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','שקופית '+(i+1)); b.innerHTML='<img src="img/s-'+(i+1)+'.jpg" alt="" loading="lazy">';
+  b.addEventListener('click',function(){gs(i)}); thumbs.appendChild(b);
+});
+var recap=document.getElementById('recap');
+SLIDES.forEach(function(s,i){
+  if(!s.step) return;
+  var li=document.createElement('li'); li.innerHTML='<span class="no">'+i+'</span><span>'+s.step+'</span>'; li.addEventListener('click',function(){ gs(i); document.getElementById('viewer').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}); }); recap.appendChild(li);
+});
+function renderSlide(anim){
+  var s=SLIDES[si];
+  simg.src='img/s-'+(si+1)+'.jpg'; simg.alt=s.alt;
+  if(anim){ simg.classList.remove('swap'); void simg.offsetWidth; simg.classList.add('swap'); }
+  scap.innerHTML=s.cap; scount.textContent='שקופית '+(si+1)+' מתוך '+SLIDES.length;
+  sPrev.disabled=si===0; sNext.disabled=si===SLIDES.length-1;
+  Array.prototype.forEach.call(thumbs.children,function(t,i){ t.setAttribute('aria-current',i===si?'true':'false'); });
+  var t=thumbs.children[si]; if(t && thumbs.scrollTo){ try{ thumbs.scrollTo({left:t.offsetLeft-thumbs.clientWidth/2+t.clientWidth/2+(document.dir==='rtl'?0:0),behavior:reduce?'auto':'smooth'}); }catch(e){} }
+}
+function gs(i){ si=Math.max(0,Math.min(SLIDES.length-1,i)); renderSlide(true); }
+sPrev.addEventListener('click',function(){gs(si-1)});
+sNext.addEventListener('click',function(){gs(si+1)});
+renderSlide(false);
+var viewer=document.getElementById('viewer'), zoomBtn=document.getElementById('zoomBtn');
+function setZoom(on){
+  viewer.classList.toggle('big',on); zoomBtn.setAttribute('aria-pressed',on); zoomBtn.textContent=on?'✕ סגירה':'⤢ הגדלה';
+  document.body.style.overflow=on?'hidden':'';
+}
+zoomBtn.addEventListener('click',function(){ setZoom(!viewer.classList.contains('big')); });
+
+/* ============ keyboard ============ */
+addEventListener('keydown',function(e){
+  var t=e.target; if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+  if(e.key==='Escape' && viewer.classList.contains('big')){ setZoom(false); return; }
+  var dir = e.key==='ArrowLeft' ? 1 : e.key==='ArrowRight' ? -1 : 0; if(!dir) return;
+  var h=(location.hash||'#home').slice(1);
+  if(h==='example'){ go(cur+dir); e.preventDefault(); }
+  else if(h==='task'||h==='slides'){ gs(si+dir); e.preventDefault(); }
+});
+})();
+</script>
+</body>
+</html>
