@@ -79,6 +79,20 @@ section.page.active{display:block}
 .btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 12px 32px rgba(255,210,94,.6)}
 .btn.ghost{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1.5px solid rgba(255,255,255,.4)}
 .btn.ghost:hover{background:rgba(255,255,255,.22)}
+.prompt-box mark{display:block;margin:0 0 10px;padding:8px 12px;border-radius:12px;line-height:1.9}
+.prompt-box mark:last-child{margin-bottom:0}
+.lbl{display:inline-block;margin-inline-end:8px;padding:0 10px;border-radius:999px;background:var(--d);color:#fff;font-size:.8rem;font-weight:700;line-height:1.7;vertical-align:1px}
+.maptable{display:grid;gap:10px}
+.mrow{display:grid;grid-template-columns:150px 1fr 1fr;gap:14px;align-items:start;padding:12px 14px;border-radius:14px;background:var(--c,#fff);border-right:6px solid var(--d,var(--violet));font-size:1rem}
+.mrow.mhead{background:transparent;border-right-color:transparent;font-weight:700;color:var(--indigo);padding-block:0}
+.mk{font-weight:700;display:flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}
+.pg-notes{margin-top:18px}
+.pn-h{font-size:.85rem;font-weight:700;color:var(--ink-soft);margin-bottom:2px}
+.pnote{display:flex;gap:8px;align-items:flex-start;background:var(--c);border-right:5px solid var(--d);border-radius:12px;padding:6px 10px;font-size:.92rem;line-height:1.5;margin-top:6px;color:var(--ink)}
+.pnote .dot{margin-top:6px}
+.pg-cover .pg-notes{text-align:right;width:100%;max-width:420px}
+@media (max-width:900px){.mrow{grid-template-columns:1fr}.mrow.mhead{display:none}}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .card .btn.ghost{background:#efe7ff;color:var(--ink);border-color:var(--lilac)}
 .card .btn.ghost:hover{background:#e2d4ff}
@@ -353,16 +367,13 @@ footer p{margin:2px 0}
   <div class="card">
     <div class="prompt-wrap">
       <div>
-        <div class="prompt-box" id="promptBox" tabindex="0" aria-label="דוגמה לפרומפט">
+        <div class="prompt-box" id="promptBox" tabindex="0" aria-label="דוגמה לפרומפט בן ארבעה חלקים">
           <span class="tag">פרומפט לדוגמה</span>
           <p style="margin:0">
-            כתוב סיפור מאויר לילדים בני 5–8
-            <mark class="c5" data-part="c5">בעברית, בשפה פשוטה, חמה ומרגיעה, באורך של כ-10 עמודים, עם איורים בסגנון ספרי ילדים צבעוני ורך</mark>.
-            <mark class="c1" data-part="c1">גיבורת הסיפור היא הנסיכה לוטם, ילדה בת 7 עם עור זית ושיער חום ארוך, אדיבה ואכפתית</mark>,
-            <mark class="c2" data-part="c2">שחיה בממלכה קסומה בשם "האי הנעלם", הנסתרת בתוך ענני צמר גפן, ובה פיות, חדי-קרן ותושבים אדיבים</mark>.
-            <mark class="c3" data-part="c3">בערב חג חדי-הקרן לוטם וחברתה הפיה ניה מכינות את החגיגה הגדולה, ואז לוטם מבחינה בחד-קרן צעיר ובישן בשם זוהר, שמפחד מהמוזיקה הרועשת ומהקהל</mark>.
-            <mark class="c4" data-part="c4">הסיפור צריך להעביר מסר על התחשבות באחר ועל כך שלא כולנו חוגגים באותה דרך</mark>.
-            <mark class="c6" data-part="c6">בסוף יימצא פתרון שמשמח את כולם, והסיפור יסתיים באווירה של גאווה ושל אושר</mark>.
+            <mark class="c1" data-part="c1"><span class="lbl">תפקיד</span>אתה סופר ילדים מנוסה ומאייר ספרי ילדים, שיודע לכתוב סיפורים חמים, פשוטים ומרגשים.</mark>
+            <mark class="c2" data-part="c2"><span class="lbl">משימה</span>כתוב סיפור מאויר קצר, באורך של כ-10 עמודים, שמעביר מסר על התחשבות באחר ועל כך שלא כולנו חוגגים באותה דרך. בסוף הסיפור יימצא פתרון שמשמח את כולם.</mark>
+            <mark class="c3" data-part="c3"><span class="lbl">הקשר ורקע</span>הסיפור מיועד לילדים בני 5–8. גיבורת הסיפור היא הנסיכה לוטם, ילדה בת 7 עם עור זית ושיער חום ארוך, אדיבה ואכפתית, שחיה בממלכה קסומה בשם "האי הנעלם", הנסתרת בתוך ענני צמר גפן, ובה פיות, חדי-קרן ותושבים אדיבים. בערב חג חדי-הקרן לוטם וחברתה הפיה ניה מכינות את החגיגה הגדולה, ואז לוטם מבחינה בחד-קרן צעיר ובישן בשם זוהר, שמפחד מהמוזיקה הרועשת ומהקהל.</mark>
+            <mark class="c4" data-part="c4"><span class="lbl">סגנון</span>כתוב בעברית, בשפה פשוטה, חמה ומרגיעה, ועם איורים בסגנון ספרי ילדים צבעוני ורך.</mark>
           </p>
         </div>
         <div class="prompt-actions">
@@ -373,22 +384,33 @@ footer p{margin:2px 0}
       </div>
 
       <div>
-        <h3 style="margin-bottom:10px">ממה בנוי פרומפט טוב?</h3>
+        <h3 style="margin-bottom:6px">ארבעת מרכיבי הפרומפט</h3>
+        <p style="margin:0 0 10px;color:var(--ink-soft);font-size:.98rem">לחצו על מרכיב כדי לראות איפה הוא מופיע בפרומפט ואיך הוא מתבטא בסיפור.</p>
         <div class="chips" id="chips">
-          <button class="chip" type="button" data-part="c5" aria-pressed="false"><span class="dot c5"></span>קהל, שפה וסגנון</button>
-          <button class="chip" type="button" data-part="c1" aria-pressed="false"><span class="dot c1"></span>הדמות הראשית</button>
-          <button class="chip" type="button" data-part="c2" aria-pressed="false"><span class="dot c2"></span>העולם והמקום</button>
-          <button class="chip" type="button" data-part="c3" aria-pressed="false"><span class="dot c3"></span>העלילה והאתגר</button>
-          <button class="chip" type="button" data-part="c4" aria-pressed="false"><span class="dot c4"></span>המסר</button>
-          <button class="chip" type="button" data-part="c6" aria-pressed="false"><span class="dot c6"></span>הסוף</button>
+          <button class="chip" type="button" data-part="c1" aria-pressed="false"><span class="dot c1"></span>1. תפקיד</button>
+          <button class="chip" type="button" data-part="c2" aria-pressed="false"><span class="dot c2"></span>2. משימה</button>
+          <button class="chip" type="button" data-part="c3" aria-pressed="false"><span class="dot c3"></span>3. הקשר ורקע</button>
+          <button class="chip" type="button" data-part="c4" aria-pressed="false"><span class="dot c4"></span>4. סגנון</button>
         </div>
-        <div class="chip-expl" id="chipExpl" aria-live="polite">לחצו על אחד החלקים כדי לראות איפה הוא מופיע בפרומפט ולמה הוא חשוב.</div>
+        <div class="chip-expl" id="chipExpl" aria-live="polite">בחרו מרכיב כדי לקרוא איך הוא בא לידי ביטוי בפרומפט הסיפורי.</div>
       </div>
     </div>
   </div>
 
+  <h2 class="sec-title"><span class="spark">🧩</span> איך הפרומפט הסיפורי בנוי לפי ארבעת המרכיבים?</h2>
+  <div class="card">
+    <div class="maptable" role="table" aria-label="התאמה בין מרכיבי הפרומפט לפרומפט הסיפורי">
+      <div class="mrow mhead" role="row"><div role="columnheader">מרכיב</div><div role="columnheader">מה כתבנו בפרומפט הסיפורי</div><div role="columnheader">איך זה השפיע על הסיפור</div></div>
+      <div class="mrow c1" role="row"><div role="cell" class="mk"><span class="dot c1"></span>תפקיד</div><div role="cell">"סופר ילדים מנוסה ומאייר ספרי ילדים" – נותנים ל-Gemini זהות מקצועית.</div><div role="cell">הסיפור נפתח כמו אגדה ("בממלכה קסומה בשם האי הנעלם…") ומסופר בקול חם של מספר/ת.</div></div>
+      <div class="mrow c2" role="row"><div role="cell" class="mk"><span class="dot c2"></span>משימה</div><div role="cell">מה לעשות: לכתוב סיפור מאויר של כ-10 עמודים, עם מסר על התחשבות באחר ופתרון שמשמח את כולם.</div><div role="cell">עמודים 5–9 מציגים את הפתרון: פינה שקטה בחורשת השושנים, והמסר "כבוד לזולת פירושו להבין שלא כולנו חוגגים באותה הדרך".</div></div>
+      <div class="mrow c3" role="row"><div role="cell" class="mk"><span class="dot c3"></span>הקשר ורקע</div><div role="cell">מי הקהל (ילדים בני 5–8), מי הגיבורה, איפה הסיפור מתרחש ומה האירוע: חג חדי-הקרן והחד-קרן הביישן זוהר.</div><div role="cell">עמודים 1–4 מציגים את לוטם, את האי הנעלם, את ניה ואת האתגר שהפרומפט הגדיר.</div></div>
+      <div class="mrow c4" role="row"><div role="cell" class="mk"><span class="dot c4"></span>סגנון</div><div role="cell">עברית פשוטה, חמה ומרגיעה, ואיורים בסגנון ספרי ילדים צבעוני ורך.</div><div role="cell">משפטים קצרים וברורים, וקסם עדין ורגוע בטקסט ובאיורים לאורך כל הספר.</div></div>
+    </div>
+    <p style="margin:14px 0 0;color:var(--ink-soft)">💡 טיפ: כשכותבים פרומפט משלכם, בדקו שיש בו את ארבעת החלקים, ואם משהו חסר בסיפור, חזרו לפרומפט ובדקו איזה מרכיב צריך חיזוק.</p>
+  </div>
+
   <h2 class="sec-title"><span class="spark">📖</span> שלב ב׳: הסיפור שנוצר</h2>
-  <p style="margin:-6px 0 18px;color:#e6ddff">דפדפו בספר: לחצו על החצים, על הנקודות, או השתמשו בחיצי המקלדת.</p>
+  <p style="margin:-6px 0 18px;color:#e6ddff">דפדפו בספר: מתחת לטקסט בכל עמוד מופיע איזה מרכיב בפרומפט עיצב אותו. אפשר להשתמש בחצים, בנקודות או בחיצי המקלדת.</p>
 
   <div class="book" id="book" aria-roledescription="ספר סיפור" aria-label="הנסיכה לוטם וסוד חג חדי-הקרן">
     <div class="spread" id="spread" aria-live="polite"></div>
@@ -588,12 +610,10 @@ function copyText(text,done){
 
 /* ============ example: prompt ============ */
 var EXPL={
-  c5:'<b>קהל, שפה וסגנון.</b> מגדירים למי הסיפור מיועד, באיזו שפה, באיזה אורך ואיך ייראו האיורים. כך הכלי יודע איך לכתוב ואיך לצייר.',
-  c1:'<b>הדמות הראשית.</b> שם, גיל, מראה ותכונות. תיאור ברור של הגיבור/ה עוזר לשמור על דמות עקבית לאורך כל הסיפור והאיורים.',
-  c2:'<b>העולם והמקום.</b> איפה הסיפור מתרחש ומי עוד נמצא שם. פרטים צבעוניים כמו "בתוך ענני צמר גפן" מזינים את הדמיון של Gemini.',
-  c3:'<b>העלילה והאתגר.</b> מה קורה ומה הבעיה שצריך לפתור. סיפור טוב צריך רגע שבו משהו משתבש או מישהו זקוק לעזרה.',
-  c4:'<b>המסר.</b> מה רוצים שהקוראים ירגישו או ילמדו. מסר שמוגדר מראש הופך את הסיפור לבעל משמעות.',
-  c6:'<b>הסוף.</b> איך הסיפור מסתיים. אפשר לבקש פתרון, אווירה או רגש מסוים לסיום.'
+  c1:'<b>1. תפקיד.</b> מגדירים ל-Gemini מי הוא בשיחה. בפרומפט שלנו: <i>"סופר ילדים מנוסה ומאייר ספרי ילדים"</i>.<br><b>בסיפור:</b> פתיחה בסגנון אגדה וקול מספר חם.',
+  c2:'<b>2. משימה.</b> מה בדיוק צריך לעשות. בפרומפט שלנו: סיפור מאויר של כ-10 עמודים עם מסר על התחשבות ופתרון משמח.<br><b>בסיפור:</b> עמודים 5–9 – הפתרון והמסר.',
+  c3:'<b>3. הקשר ורקע.</b> כל מה שהכלי צריך לדעת: קהל היעד, הדמויות, המקום והאירוע.<br><b>בסיפור:</b> לוטם, האי הנעלם, הפיה ניה, חג חדי-הקרן וזוהר הביישן (עמודים 1–4).',
+  c4:'<b>4. סגנון.</b> איך לכתוב ואיך לצייר: שפה, טון ומראה. בפרומפט שלנו: עברית פשוטה, חמה ומרגיעה, ואיורים רכים וצבעוניים.<br><b>בסיפור:</b> משפטים קצרים ואיורי ספר ילדים.'
 };
 var box=document.getElementById('promptBox'), marks=box.querySelectorAll('mark'), chips=document.querySelectorAll('#chips .chip'), expl=document.getElementById('chipExpl');
 function pick(part){
@@ -644,6 +664,19 @@ PAGES.forEach(function(p,i){
   var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label',i===0?'עטיפה':'עמוד '+i);
   b.addEventListener('click',function(){go(i)}); dotsBox.appendChild(b);
 });
+var NOTES=[
+ [['c4','סגנון: איור העטיפה בסגנון ספר ילדים צבעוני ורך']],
+ [['c1','תפקיד: פתיחה בסגנון אגדה, כמו שסופר ילדים מנוסה היה פותח'],['c3','הקשר ורקע: הגיבורה והממלכה שתיארנו']],
+ [['c3','הקשר ורקע: האירוע – ערב חג חדי-הקרן – והפיה ניה']],
+ [['c3','הקשר ורקע: תושבי הממלכה האדיבים'],['c4','סגנון: משפטים קצרים וחמים']],
+ [['c3','הקשר ורקע: האתגר – זוהר, החד-קרן הביישן, מפחד מהרעש']],
+ [['c2','משימה: מתחיל הפתרון – לוטם מקשיבה בהתחשבות']],
+ [['c2','משימה: המסר – שלא כולנו חוגגים באותה דרך']],
+ [['c2','משימה: הפתרון – פינה שקטה שמשמחת את כולם']],
+ [['c2','משימה: הפתרון עובד, וזוהר מרגיש שרואים אותו']],
+ [['c2','משימה: סיום מרגש עם המסר המרכזי'],['c4','סגנון: אווירה רכה של גאווה ואושר']]
+];
+function notesHtml(i){ return '<div class="pg-notes"><div class="pn-h">🔗 קשר לפרומפט</div>'+NOTES[i].map(function(n){return '<div class="pnote '+n[0]+'"><span class="dot '+n[0]+'"></span><span>'+esc(n[1])+'</span></div>';}).join('')+'</div>'; }
 function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function renderBook(anim){
   var p=PAGES[cur], img;
@@ -651,9 +684,9 @@ function renderBook(anim){
   else img='<div class="pg-img none">'+STAR_SVG+'</div>';
   var txt;
   if(p.cover){
-    txt='<div class="pg-txt pg-cover"><h3>הנסיכה לוטם וסוד חג חדי-הקרן</h3><div class="by">מאת אריאל קלפנר</div><div class="hint">✨ דפדפו כדי להתחיל לקרוא ✨</div></div>';
+    txt='<div class="pg-txt pg-cover"><h3>הנסיכה לוטם וסוד חג חדי-הקרן</h3><div class="by">מאת אריאל קלפנר</div><div class="hint">✨ דפדפו כדי להתחיל לקרוא ✨</div>'+notesHtml(0)+'</div>';
   } else {
-    txt='<div class="pg-txt"><p>'+esc(p.t)+'</p>'+(p.last?'<div class="pg-end">סוף ✨</div>':'')+'<div class="pg-num">עמוד '+cur+' מתוך '+(PAGES.length-1)+'</div></div>';
+    txt='<div class="pg-txt"><p>'+esc(p.t)+'</p>'+(p.last?'<div class="pg-end">סוף ✨</div>':'')+notesHtml(cur)+'<div class="pg-num">עמוד '+cur+' מתוך '+(PAGES.length-1)+'</div></div>';
   }
   spread.innerHTML=img+txt;
   if(anim) spread.classList.remove('turn'), void spread.offsetWidth, spread.classList.add('turn');
