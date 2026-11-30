@@ -81,6 +81,7 @@ section.page.active{display:block}
 .btn.ghost:hover{background:rgba(255,255,255,.22)}
 .prompt-box mark{display:block;margin:0 0 10px;padding:8px 12px;border-radius:12px;line-height:1.9}
 .prompt-box mark:last-child{margin-bottom:0}
+.sub{display:inline-block;font-size:.72rem;font-weight:700;padding:0 8px;border-radius:8px;border:1.5px solid var(--d);color:var(--ink);background:#fff;margin-inline-end:6px;line-height:1.6;vertical-align:1px}
 .lbl{display:inline-block;margin-inline-end:8px;padding:0 10px;border-radius:999px;background:var(--d);color:#fff;font-size:.8rem;font-weight:700;line-height:1.7;vertical-align:1px}
 .maptable{display:grid;gap:10px}
 .mrow{display:grid;grid-template-columns:150px 1fr 1fr;gap:14px;align-items:start;padding:12px 14px;border-radius:14px;background:var(--c,#fff);border-right:6px solid var(--d,var(--violet));font-size:1rem}
@@ -370,12 +371,13 @@ footer p{margin:2px 0}
         <div class="prompt-box" id="promptBox" tabindex="0" aria-label="דוגמה לפרומפט בן ארבעה חלקים">
           <span class="tag">פרומפט לדוגמה</span>
           <p style="margin:0">
-            <mark class="c1" data-part="c1"><span class="lbl">תפקיד</span>אתה סופר ילדים מנוסה ומאייר ספרי ילדים, שיודע לכתוב סיפורים חמים, פשוטים ומרגשים.</mark>
-            <mark class="c2" data-part="c2"><span class="lbl">משימה</span>כתוב סיפור מאויר קצר, באורך של כ-10 עמודים, שמעביר מסר על התחשבות באחר ועל כך שלא כולנו חוגגים באותה דרך. בסוף הסיפור יימצא פתרון שמשמח את כולם.</mark>
-            <mark class="c3" data-part="c3"><span class="lbl">הקשר ורקע</span>הסיפור מיועד לילדים בני 5–8. גיבורת הסיפור היא הנסיכה לוטם, ילדה בת 7 עם עור זית ושיער חום ארוך, אדיבה ואכפתית, שחיה בממלכה קסומה בשם "האי הנעלם", הנסתרת בתוך ענני צמר גפן, ובה פיות, חדי-קרן ותושבים אדיבים. בערב חג חדי-הקרן לוטם וחברתה הפיה ניה מכינות את החגיגה הגדולה, ואז לוטם מבחינה בחד-קרן צעיר ובישן בשם זוהר, שמפחד מהמוזיקה הרועשת ומהקהל.</mark>
-            <mark class="c4" data-part="c4"><span class="lbl">סגנון</span>כתוב בעברית, בשפה פשוטה, חמה ומרגיעה, ועם איורים בסגנון ספרי ילדים צבעוני ורך.</mark>
+            <mark class="c1" data-part="c1"><span class="lbl">תפקיד</span><span class="sub">זהות מקצועית</span>אתה סופר ילדים מנוסה ומאייר ספרי ילדים, <span class="sub">איכויות</span>שיודע לכתוב סיפורים חמים, פשוטים ומרגשים.</mark>
+            <mark class="c2" data-part="c2"><span class="lbl">משימה</span><span class="sub">המשימה והאורך</span>כתוב סיפור מאויר קצר, באורך של כ-10 עמודים, <span class="sub">המסר</span>שמעביר מסר על התחשבות באחר ועל כך שלא כולנו חוגגים באותה דרך. <span class="sub">הסוף</span>בסוף הסיפור יימצא פתרון שמשמח את כולם.</mark>
+            <mark class="c3" data-part="c3"><span class="lbl">הקשר ורקע</span><span class="sub">קהל היעד</span>הסיפור מיועד לילדים בני 5–8. <span class="sub">דמות ראשית</span>גיבורת הסיפור היא הנסיכה לוטם, ילדה בת 7 עם עור זית ושיער חום ארוך, אדיבה ואכפתית, <span class="sub">עולם ומקום</span>שחיה בממלכה קסומה בשם "האי הנעלם", הנסתרת בתוך ענני צמר גפן, ובה פיות, חדי-קרן ותושבים אדיבים. <span class="sub">עלילה ואתגר</span>בערב חג חדי-הקרן לוטם וחברתה הפיה ניה מכינות את החגיגה הגדולה, ואז לוטם מבחינה בחד-קרן צעיר ובישן בשם זוהר, שמפחד מהמוזיקה הרועשת ומהקהל.</mark>
+            <mark class="c4" data-part="c4"><span class="lbl">סגנון</span><span class="sub">שפה וטון</span>כתוב בעברית, בשפה פשוטה, חמה ומרגיעה, <span class="sub">איורים</span>ועם איורים בסגנון ספרי ילדים צבעוני ורך.</mark>
           </p>
         </div>
+        <p style="margin:10px 2px 0;color:var(--ink-soft);font-size:.95rem">🏷️ התוויות הקטנות בתוך כל מרכיב מראות אילו פרטי סיפור שייכים אליו: דמות, מקום, עלילה, מסר, סוף ועוד.</p>
         <div class="prompt-actions">
           <button class="btn small" id="copyPrompt" type="button">📋 העתיקו את הפרומפט</button>
           <button class="btn small ghost" id="revealAll" type="button" aria-pressed="false">🎨 צבעו את כל החלקים</button>
@@ -401,10 +403,10 @@ footer p{margin:2px 0}
   <div class="card">
     <div class="maptable" role="table" aria-label="התאמה בין מרכיבי הפרומפט לפרומפט הסיפורי">
       <div class="mrow mhead" role="row"><div role="columnheader">מרכיב</div><div role="columnheader">מה כתבנו בפרומפט הסיפורי</div><div role="columnheader">איך זה השפיע על הסיפור</div></div>
-      <div class="mrow c1" role="row"><div role="cell" class="mk"><span class="dot c1"></span>תפקיד</div><div role="cell">"סופר ילדים מנוסה ומאייר ספרי ילדים" – נותנים ל-Gemini זהות מקצועית.</div><div role="cell">הסיפור נפתח כמו אגדה ("בממלכה קסומה בשם האי הנעלם…") ומסופר בקול חם של מספר/ת.</div></div>
-      <div class="mrow c2" role="row"><div role="cell" class="mk"><span class="dot c2"></span>משימה</div><div role="cell">מה לעשות: לכתוב סיפור מאויר של כ-10 עמודים, עם מסר על התחשבות באחר ופתרון שמשמח את כולם.</div><div role="cell">עמודים 5–9 מציגים את הפתרון: פינה שקטה בחורשת השושנים, והמסר "כבוד לזולת פירושו להבין שלא כולנו חוגגים באותה הדרך".</div></div>
-      <div class="mrow c3" role="row"><div role="cell" class="mk"><span class="dot c3"></span>הקשר ורקע</div><div role="cell">מי הקהל (ילדים בני 5–8), מי הגיבורה, איפה הסיפור מתרחש ומה האירוע: חג חדי-הקרן והחד-קרן הביישן זוהר.</div><div role="cell">עמודים 1–4 מציגים את לוטם, את האי הנעלם, את ניה ואת האתגר שהפרומפט הגדיר.</div></div>
-      <div class="mrow c4" role="row"><div role="cell" class="mk"><span class="dot c4"></span>סגנון</div><div role="cell">עברית פשוטה, חמה ומרגיעה, ואיורים בסגנון ספרי ילדים צבעוני ורך.</div><div role="cell">משפטים קצרים וברורים, וקסם עדין ורגוע בטקסט ובאיורים לאורך כל הספר.</div></div>
+      <div class="mrow c1" role="row"><div role="cell" class="mk"><span class="dot c1"></span>תפקיד</div><div role="cell"><b>זהות מקצועית:</b> "סופר ילדים מנוסה ומאייר ספרי ילדים". <b>איכויות:</b> כתיבה חמה, פשוטה ומרגשת.</div><div role="cell">הסיפור נפתח כמו אגדה ("בממלכה קסומה בשם האי הנעלם…") ומסופר בקול חם של מספר/ת.</div></div>
+      <div class="mrow c2" role="row"><div role="cell" class="mk"><span class="dot c2"></span>משימה</div><div role="cell"><b>המשימה והאורך:</b> סיפור מאויר של כ-10 עמודים. <b>המסר:</b> התחשבות באחר. <b>הסוף:</b> פתרון שמשמח את כולם.</div><div role="cell">עמודים 5–9 מציגים את הפתרון: פינה שקטה בחורשת השושנים, והמסר "כבוד לזולת פירושו להבין שלא כולנו חוגגים באותה הדרך".</div></div>
+      <div class="mrow c3" role="row"><div role="cell" class="mk"><span class="dot c3"></span>הקשר ורקע</div><div role="cell"><b>קהל היעד:</b> ילדים בני 5–8. <b>דמות ראשית:</b> הנסיכה לוטם. <b>עולם ומקום:</b> האי הנעלם. <b>עלילה ואתגר:</b> חג חדי-הקרן והחד-קרן הביישן זוהר.</div><div role="cell">עמודים 1–4 מציגים את לוטם, את האי הנעלם, את ניה ואת האתגר שהפרומפט הגדיר.</div></div>
+      <div class="mrow c4" role="row"><div role="cell" class="mk"><span class="dot c4"></span>סגנון</div><div role="cell"><b>שפה וטון:</b> עברית פשוטה, חמה ומרגיעה. <b>איורים:</b> סגנון ספרי ילדים צבעוני ורך.</div><div role="cell">משפטים קצרים וברורים, וקסם עדין ורגוע בטקסט ובאיורים לאורך כל הספר.</div></div>
     </div>
     <p style="margin:14px 0 0;color:var(--ink-soft)">💡 טיפ: כשכותבים פרומפט משלכם, בדקו שיש בו את ארבעת החלקים, ואם משהו חסר בסיפור, חזרו לפרומפט ובדקו איזה מרכיב צריך חיזוק.</p>
   </div>
@@ -610,10 +612,10 @@ function copyText(text,done){
 
 /* ============ example: prompt ============ */
 var EXPL={
-  c1:'<b>1. תפקיד.</b> מגדירים ל-Gemini מי הוא בשיחה. בפרומפט שלנו: <i>"סופר ילדים מנוסה ומאייר ספרי ילדים"</i>.<br><b>בסיפור:</b> פתיחה בסגנון אגדה וקול מספר חם.',
-  c2:'<b>2. משימה.</b> מה בדיוק צריך לעשות. בפרומפט שלנו: סיפור מאויר של כ-10 עמודים עם מסר על התחשבות ופתרון משמח.<br><b>בסיפור:</b> עמודים 5–9 – הפתרון והמסר.',
-  c3:'<b>3. הקשר ורקע.</b> כל מה שהכלי צריך לדעת: קהל היעד, הדמויות, המקום והאירוע.<br><b>בסיפור:</b> לוטם, האי הנעלם, הפיה ניה, חג חדי-הקרן וזוהר הביישן (עמודים 1–4).',
-  c4:'<b>4. סגנון.</b> איך לכתוב ואיך לצייר: שפה, טון ומראה. בפרומפט שלנו: עברית פשוטה, חמה ומרגיעה, ואיורים רכים וצבעוניים.<br><b>בסיפור:</b> משפטים קצרים ואיורי ספר ילדים.'
+  c1:'<b>1. תפקיד.</b> מגדירים ל-Gemini מי הוא בשיחה. בפרומפט שלנו: זהות מקצועית (<i>"סופר ילדים מנוסה ומאייר ספרי ילדים"</i>) ואיכויות הכתיבה.<br><b>בסיפור:</b> פתיחה בסגנון אגדה וקול מספר חם.',
+  c2:'<b>2. משימה.</b> מה בדיוק צריך לעשות. בפרומפט שלנו: המשימה והאורך, המסר והסוף.<br><b>בסיפור:</b> עמודים 5–9 – הפתרון והמסר.',
+  c3:'<b>3. הקשר ורקע.</b> כל מה שהכלי צריך לדעת: קהל היעד, דמות ראשית, עולם ומקום, עלילה ואתגר.<br><b>בסיפור:</b> לוטם, האי הנעלם, הפיה ניה, חג חדי-הקרן וזוהר הביישן (עמודים 1–4).',
+  c4:'<b>4. סגנון.</b> איך לכתוב ואיך לצייר: שפה, טון ומראה. בפרומפט שלנו: שפה וטון, ואיורים.<br><b>בסיפור:</b> משפטים קצרים ואיורי ספר ילדים.'
 };
 var box=document.getElementById('promptBox'), marks=box.querySelectorAll('mark'), chips=document.querySelectorAll('#chips .chip'), expl=document.getElementById('chipExpl');
 function pick(part){
